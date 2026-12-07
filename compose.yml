@@ -1,0 +1,36 @@
+services:
+  ros2:
+    build:
+      context: .
+      args:
+        USERNAME: ${USER:-ros2user}
+        USER_UID: ${UID:-1000}
+        USER_GID: ${GID:-1000}
+    image: ros2-humble-dev:latest
+    container_name: DDU-UR10-CB3-ROS2
+    network_mode: host
+    ipc: host
+    pid: host
+    stdin_open: true
+    tty: true
+    working_dir: /home/ws
+    user: "${UID:-1000}:${GID:-1000}"
+
+    environment:
+      - ROS_DOMAIN_ID=0
+      # - ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST
+      - ROS_LOCALHOST_ONLY=0
+      - DISPLAY=:0
+      - LIBGL_ALWAYS_SOFTWARE=1
+
+    volumes:
+      # Source code overlays on top
+      - ./ws:/home/ws/
+
+      # X11 for GUI applications
+      - /tmp/.X11-unix:/tmp/.X11-unix
+
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+    command: /bin/bash
