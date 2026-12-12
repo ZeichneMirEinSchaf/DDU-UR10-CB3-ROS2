@@ -23,7 +23,8 @@ setup(
         ],
     },
     entry_points={
-        'console_scripts': [
-        ],
-    },
+    "console_scripts": [
+        "egh80_driver = schunk_egh80_driver.lifecycle_driver:main",
+    ],
+},
 )
